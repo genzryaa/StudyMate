@@ -1,0 +1,292 @@
+/* Add this at the top of assets/css/auth.css */
+:root {
+    --primary-blue: #0d3b66;
+    --light-text: #888;
+}
+
+/* ... keep the rest of your CSS exactly as you pasted it ... */
+/* Ensure the card is a flex container for the split view */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins';
+}
+
+.auth-container {
+    background: linear-gradient(120deg,#0d69af, #ffffff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100%;
+}
+
+.auth-logo {
+    max-width: 120px;
+    mix-blend-mode: multiply; 
+    /* Optional: If the logo looks too faint, you can adjust opacity */
+    filter: contrast(1.2);
+}
+
+.auth-card {
+    display: flex;
+    width: 700px;        /* Standard width for split-screen cards */
+    max-width: 95vw;     /* Makes it responsive on mobile */
+    height: 500px;       /* Fixed height so it looks consistent */
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 14px 28px rgba(255, 255, 255, 0.3);
+}
+
+/* --- LEFT PANEL (Blue Gradient) --- */
+.side-panel {
+    flex: 1; /* Takes up 40-50% of the card
+    background: linear-gradient(135deg, #0d3b66, #0d3b66);*/
+    background: #e5f1ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px;
+}
+.side-content h1 {
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+.side-content p {
+    font-size: 14px;
+    line-height: 20px;
+    margin-bottom: 30px;
+}
+
+/* Add this to your side-content styles */
+.side-content h1, .side-content p {
+    transition: opacity 0.10s ease-in-out;
+}
+
+/* This creates a simple fade-in effect when the text changes */
+@keyframes fadeInText {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.side-content h1, .side-content p {
+    animation: fadeInText 0.5s ease;
+}
+.ghost-btn {
+    background-color: transparent;
+    border: 1px solid #0d3b66;
+    color: #0d3b66;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 12px 45px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/* --- RIGHT PANEL (Form) --- */
+.form-panel {
+    flex: 1.5; /* Takes up the remaining space */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+.form-content {
+    width: 100%;
+    text-align: center;
+}
+
+/* Input Fields with Icons */
+.input-group {
+    background-color: #e5f1ff;
+    border-radius: 5px;
+    margin: 8px 0;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+}
+
+.input-group i {
+    color: #999;
+    margin-right: 10px;
+}
+
+.input-group input {
+    background-color: transparent;
+    border: none;
+    padding: 12px 0;
+    width: 100%;
+    outline: none;
+    font-size: 14px;
+}
+.form-options {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+.forgot-password {
+    font-size: 12px;
+    color: var(--light-text);
+    text-decoration: none;
+}
+.privacy-note {
+    font-size: 12px;
+    text-align: center;
+    color: var(--light-text);
+    margin-top: 15px;
+}
+.privacy-note a {
+    color: var(--primary-blue);
+    text-decoration: none;
+}
+
+/* submit Button */
+.auth-submit-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    border: none;
+    background-color: #0d3b66;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 15px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(52, 179, 145, 0.2);
+}
+
+/* Form Visibility Logic */
+.auth-form-content {
+    display: none; /* Hide by default */
+}
+
+.auth-form-content.active {
+    display: block; /* Show when active */
+}
+
+/* Tab Styling */
+.auth-tabs {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #eee;
+}
+
+.auth-tab-btn {
+    flex-grow: 1;
+    background: transparent;
+    border: none;
+    padding: 10px 0;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--light-text);
+    border-bottom: 3px solid transparent;
+    transition: color 0.2s, border-bottom-color 0.2s;
+}
+
+.auth-tab-btn.active {
+    color: var(--primary-blue);
+    border-bottom-color: var(--primary-blue);
+}
+
+/* Separator for Social Login */
+.separator {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 5px 0;
+    color: var(--light-text);
+}
+.separator::before,
+.separator::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #eee;
+}
+.separator:not(:empty)::before {
+    margin-right: 2px;
+}
+.separator:not(:empty)::after {
+    margin-left: 2px;
+}
+
+/* Social Login Button */
+.social-login-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    background-color: white;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+}
+.social-login-btn img {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+}
+.auth-error-msg {
+    background-color: #ffe5e5;
+    color: #d93025;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    border: 1px solid #ffcccc;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.auth-error-msg i {
+    font-size: 1.1rem;
+}
+/* Add to assets/css/auth.css */
+
+.input-group {
+    position: relative; /* Needed to position the eye icon */
+}
+
+/* Style for the Eye Icon */
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #999;
+    z-index: 10;
+}
+
+.toggle-password:hover {
+    color: var(--primary-blue);
+}
+/* Helper text for password requirements */
+.auth-helper-text {
+    display: block;
+    margin-top: -10px; /* Pull it closer to the input above */
+    margin-bottom: 15px; /* Add space before the next input */
+    color: #6b7280;      /* Soft gray color */
+    font-size: 12px;
+    text-align: left;
+    padding-left: 40px;  /* Align text with input text (bypassing the icon) */
+    font-weight: 400;
+}
+
+/* Optional: Change color if error exists */
+.auth-helper-text.error {
+    color: #ef4444; /* Red color */
+}

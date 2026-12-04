@@ -1,0 +1,218 @@
+/* Container Layout */
+.timer-flex-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* --- Left Section: The Circle --- */
+.timer-section-left {
+    flex: 1;
+    min-width: 300px;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px;
+    
+}
+
+.timer-circle-wrapper {
+    position: relative;
+    width: 300px;
+    height: 300px;
+}
+
+.timer-circle {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg); /* Starts animation from top */
+}
+
+/* The Grey Background Circle */
+.timer-track {
+    fill: none;
+    stroke: #eee;
+    stroke-width: 5;
+}
+
+/* The Animated Color Circle */
+.timer-progress {
+    fill: none;
+    stroke: var(--primary-blue); /* #0d3b66 */
+    stroke-width: 5;
+    stroke-linecap: round;
+    /* Circumference = 2 * PI * 45 ≈ 283 */
+    stroke-dasharray: 283; 
+    stroke-dashoffset: 0; /* JS will change this to animate */
+    transition: stroke-dashoffset 1s linear, stroke 0.3s;
+}
+
+/* Inner Text */
+.timer-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+#main-status-text {
+    display: block;
+    font-size: 14px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+#main-timer-display {
+    display: block;
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+/* Buttons */
+.timer-actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.action-btn {
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s;
+    background: none;
+}
+
+.action-btn:hover {
+    transform: scale(1.1);
+}
+
+.icon-btn {
+    color: #888;
+    font-size: 2rem;
+}
+
+.primary-btn {
+    background-color: var(--primary-blue);
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(13, 59, 102, 0.3);
+}
+
+/* Mode Indicators (Dots) */
+.mode-indicator {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.indicator-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--dot-inactive);
+    border: 2px solid var(--dot-inactive);
+    transition: all 0.3s;
+}
+
+.active-dot {
+    background-color: transparent;
+    border-color: var(--dot-active);
+}
+
+.mode-labels {
+    margin-top: 10px;
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.active-label {
+    color: var(--primary-blue);
+    font-weight: bold;
+}
+
+/* --- Right Section: Settings --- */
+.settings-section-right {
+    flex: 1;
+    min-width: 300px;
+}
+
+.config-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.config-card h2 {
+    font-size: 1.2rem;
+    color: var(--primary-blue);
+    margin-bottom: 20px;
+}
+
+.timer-select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    margin-top: 5px;
+}
+
+.separator {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin: 20px 0;
+}
+
+.slider-group {
+    margin-bottom: 15px;
+    background-color: var(--active-nav-bg); 
+    padding: 10px 12px;
+    border-radius: 6px;
+    border-left: 3px solid var(--primary-blue);
+}
+
+.slider-control {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+input[type=range] {
+    flex: 1;
+    cursor: pointer;
+}
+
+.slider-value {
+    font-weight: bold;
+    color: var(--primary-blue);
+    width: 60px;
+    text-align: right;
+}
+
+.apply-custom-btn {
+    width: 100%;
+    background-color: var(--primary-blue);
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.apply-custom-btn:hover {
+    background-color: #082949;
+    color: white;
+}
